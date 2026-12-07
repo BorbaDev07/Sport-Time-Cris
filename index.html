@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sport Time Campo Grande | Beach Tennis</title>
+<meta name="claude:search" content="Landing page da Sport Time Campo Grande, loja de Beach Tennis com raquetes, roupas e bolsas. Tem catálogo com filtros por categoria e marca, guia de escolha e botões de WhatsApp. Visual escuro com destaque amarelo. Também chamada de loja de beach tennis ou vitrine esportiva.">
+<meta name="description" content="Equipamentos e roupas de Beach Tennis em Campo Grande/MS. Loja anexa ao Tereré Beach e envio para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--bg2:#111113;--card:#161618;--line:#27272b;--txt:#f5f5f5;--mut:#a1a1aa;--y:#ffd400;--y2:#ff9f0a;--wa:#25d366;--r:18px;
+--hd:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--bd:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));height:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--bd);line-height:1.6;overflow-x:hidden;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,10,11,.9);z-index:60}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--hd);text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}
+.eyebrow{color:var(--y);font:600 .8rem var(--bd);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;display:block}
+.sub{color:var(--mut);max-width:620px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:var(--bd)}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:linear-gradient(135deg,var(--y),var(--y2));color:#111;box-shadow:0 8px 28px rgba(255,212,0,.25)}
+.btn-o{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn-o:hover{border-color:var(--y);color:var(--y)}
+.btn-wa{background:var(--wa);color:#07210f}
+/* header */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(10,10,11,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:800 1.7rem var(--hd);text-transform:uppercase;letter-spacing:.02em}
+.logo b{color:var(--y)}
+.links{display:flex;gap:26px;align-items:center}
+.links a:not(.btn){color:var(--mut);font-size:.92rem;transition:color .2s}
+.links a:not(.btn):hover{color:var(--y)}
+.links .btn{padding:10px 18px;font-size:.88rem}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--txt);width:44px;height:44px;border-radius:12px;font-size:1.3rem;cursor:pointer}
+@media(max-width:860px){.burger{display:block}
+.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px 18px;display:none}
+.links.open{display:flex}.links a:not(.btn){padding:14px 4px;border-bottom:1px solid var(--line)}.links .btn{margin-top:14px}}
+/* hero */
+.hero{padding:calc(68px + 64px) 0 72px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(255,212,0,.16),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,159,10,.08),transparent 60%)}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font-size:clamp(2.8rem,10vw,5.6rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--y),var(--y2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.08rem;margin:18px 0 28px;max-width:540px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{font-size:.8rem;color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.03)}
+.art{aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%;position:relative}
+.art .ring{position:absolute;inset:6%;border-radius:50%;border:2px dashed rgba(255,212,0,.35);animation:spin 40s linear infinite}
+.art .disc{position:absolute;inset:14%;border-radius:50%;background:linear-gradient(145deg,#1c1c1f,#0d0d0e);border:1px solid var(--line);box-shadow:0 0 80px rgba(255,212,0,.15)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;animation:float 5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{max-width:300px;order:-1}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px}
+.stat b{display:block;font:800 1.6rem var(--hd);color:var(--y)}
+.stat span{font-size:.8rem;color:var(--mut)}
+/* catalog */
+#catalogo{background:var(--bg2)}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:24px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 .9rem var(--bd);cursor:pointer;transition:.2s}
+.tab:hover{color:var(--txt);border-color:#444}
+.tab.on{background:var(--y);color:#111;border-color:var(--y)}
+.active-brand{display:none;margin-top:12px;align-items:center;gap:10px;font-size:.9rem;color:var(--mut)}
+.active-brand.show{display:flex}
+.active-brand button{background:rgba(255,212,0,.12);border:1px solid var(--y);color:var(--y);padding:4px 12px;border-radius:999px;cursor:pointer;font:600 .8rem var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pop .45s both}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,212,0,.5);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 30% 20%,var(--g1),var(--g2))}
+.thumb svg{width:56%;height:78%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.tag{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:600;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.info{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:var(--y);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.info h3{font-size:1.45rem;font-weight:700}
+.info p{color:var(--mut);font-size:.9rem}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.78rem;margin-top:4px}
+.spec span{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mut)}
+.spec b{display:block;color:var(--txt);font-weight:600}
+.info .btn{margin-top:auto;width:100%;padding:12px;font-size:.88rem}
+.info .grow{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.note{font-size:.78rem;color:var(--mut);margin-top:22px}
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.brand{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 10px;text-align:center;font:700 1.35rem var(--hd);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);cursor:pointer;transition:.25s}
+.brand:hover,.brand.on{color:#111;background:var(--y);border-color:var(--y);transform:translateY(-3px)}
+/* guide */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.gcard{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.gcard .n{font:800 2.6rem var(--hd);color:var(--y);line-height:1}
+.gcard h3{font-size:1.5rem;margin:6px 0 8px}
+.gcard p{color:var(--mut);font-size:.92rem}
+.gcard ul{list-style:none;padding:0;margin:14px 0 18px;font-size:.88rem;display:grid;gap:6px}
+.gcard li::before{content:"✓ ";color:var(--y)}
+.gcard a{color:var(--y);font-weight:600;font-size:.9rem}
+.gcard a:hover{text-decoration:underline}
+h3.sec{margin-top:46px;font-size:1.9rem;font-weight:700}
+/* about */
+#sobre{background:var(--bg2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--mut);margin-top:14px}
+.perks{display:grid;gap:10px;margin-top:22px}
+.perk{display:flex;gap:12px;align-items:flex-start;font-size:.92rem}
+.perk i{font-style:normal;background:rgba(255,212,0,.14);color:var(--y);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.map{height:210px;position:relative;background:linear-gradient(#0e0e10cc,#0e0e10cc),repeating-linear-gradient(0deg,#222 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 34px);display:grid;place-items:center}
+.pin{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,var(--y),var(--y2));display:grid;place-items:center;animation:float 2.6s ease-in-out infinite}
+.pin::after{content:"";width:16px;height:16px;border-radius:50%;background:#111}
+.locb{padding:22px;display:grid;gap:10px}
+.locb h3{font-size:1.5rem}
+.locb p{color:var(--mut);font-size:.92rem}
+.locb .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.locb .btn{flex:1 1 180px;padding:12px 16px;font-size:.88rem}
+@media(max-width:860px){.about{grid-template-columns:1fr}section{padding:56px 0}}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(90px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--y)}
+/* float */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 28px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+.fab svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 8px 28px rgba(0,0,0,.4)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 8px 28px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 8px 28px rgba(0,0,0,.4)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="#topo" class="logo">Sport <b>Time</b></a>
+  <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  <nav class="links" id="links">
+   <a href="#catalogo" data-cat="todos">Categorias</a>
+   <a href="#catalogo" data-cat="raq">Raquetes</a>
+   <a href="#marcas">Marcas</a>
+   <a href="#sobre">Sobre &amp; Localização</a>
+   <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Sport Time e gostaria de atendimento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </nav>
+ </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+ <div class="wrap">
+  <div class="rv">
+   <span class="eyebrow">Be your best</span>
+   <h1>Eleve o seu <em>play</em> no Beach Tennis</h1>
+   <p>Raquetes, roupas e acessórios esportivos de alta performance. Loja física anexa ao Tereré Beach, em Campo Grande/MS, com envio rápido para todo o Brasil.</p>
+   <div class="ctas">
+    <a href="#catalogo" class="btn btn-y">Ver Catálogo</a>
+    <a class="btn btn-o" data-wa="Olá! Quero falar com um especialista da Sport Time." target="_blank" rel="noopener">Falar com Especialista no WhatsApp</a>
+   </div>
+   <div class="chips"><span class="chip">Iniciante ao profissional</span><span class="chip">Atendimento personalizado</span><span class="chip">Envio para todo o Brasil</span></div>
+  </div>
+  <div class="art rv" aria-hidden="true">
+   <div class="ring"></div><div class="disc"></div>
+   <svg viewBox="0 0 400 400"><g transform="rotate(35 200 200)"><rect x="186" y="236" width="28" height="110" rx="12" fill="#2b2b30"/><rect x="186" y="300" width="28" height="12" fill="#ffd400"/><ellipse cx="200" cy="150" rx="86" ry="104" fill="#ffd400"/><ellipse cx="200" cy="150" rx="70" ry="88" fill="#121214"/><g fill="#ffd400" opacity=".9"><circle cx="175" cy="115" r="5"/><circle cx="200" cy="115" r="5"/><circle cx="225" cy="115" r="5"/><circle cx="175" cy="145" r="5"/><circle cx="200" cy="145" r="5"/><circle cx="225" cy="145" r="5"/><circle cx="175" cy="175" r="5"/><circle cx="200" cy="175" r="5"/><circle cx="225" cy="175" r="5"/></g></g><circle cx="318" cy="316" r="30" fill="#ff9f0a"/><path d="M294 306q24 12 48 0M294 326q24-12 48 0" stroke="#111" stroke-width="3" fill="none"/></svg>
+  </div>
+ </div>
+ <div class="wrap"><div class="stats rv"><div class="stat"><b>Loja física</b><span>Anexa ao Tereré Beach</span></div><div class="stat"><b>Todos os níveis</b><span>Do iniciante ao pro</span></div><div class="stat"><b>Brasil todo</b><span>Envio rápido</span></div></div></div>
+</section>
+
+<section id="catalogo">
+ <div class="wrap">
+  <span class="eyebrow">Catálogo</span>
+  <h2>Tudo para jogar bem</h2>
+  <p class="sub">Escolha uma categoria e consulte disponibilidade, tamanhos e valores direto no WhatsApp.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="active-brand" id="ab">Marca: <button id="abBtn"></button><span>toque para remover o filtro</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Imagens e especificações ilustrativas. Modelos, cores, tamanhos e valores sujeitos à disponibilidade em estoque.</p>
+ </div>
+</section>
+
+<section id="marcas">
+ <div class="wrap">
+  <span class="eyebrow">Marcas em destaque</span>
+  <h2>As marcas que o beach respeita</h2>
+  <p class="sub">Clique em uma marca para filtrar o catálogo.</p>
+  <div class="brands" id="brands"></div>
+ </div>
+</section>
+
+<section id="guia" style="background:var(--bg2)">
+ <div class="wrap">
+  <span class="eyebrow">Guia rápido</span>
+  <h2>Como escolher</h2>
+  <h3 class="sec" style="margin-top:28px">Raquete ideal pelo seu nível</h3>
+  <div class="cols">
+   <div class="gcard rv"><div class="n">01</div><h3>Iniciante</h3><p>Foco em controle e perdão nos erros.</p><ul><li>Formato redondo ou gota</li><li>Mais leve (até ~340 g)</li><li>Balanço baixo, ponto doce amplo</li></ul><a data-wa="Olá! Sou iniciante no Beach Tennis e quero ajuda para escolher minha raquete." target="_blank" rel="noopener">Quero uma raquete para iniciante →</a></div>
+   <div class="gcard rv"><div class="n">02</div><h3>Intermediário</h3><p>Equilíbrio entre potência e precisão.</p><ul><li>Formato gota</li><li>Peso médio (~340–360 g)</li><li>Balanço médio, carbono ou fibra</li></ul><a data-wa="Olá! Sou intermediário no Beach Tennis e quero ajuda para escolher minha raquete." target="_blank" rel="noopener">Quero uma raquete intermediária →</a></div>
+   <div class="gcard rv"><div class="n">03</div><h3>Avançado</h3><p>Potência, giro e resposta rápida.</p><ul><li>Formato diamante ou gota</li><li>Balanço alto, ponto doce menor</li><li>Carbono de alto módulo</li></ul><a data-wa="Olá! Sou avançado no Beach Tennis e quero ver raquetes de alta performance." target="_blank" rel="noopener">Quero uma raquete avançada →</a></div>
+  </div>
+  <h3 class="sec">Moda beach para cada momento</h3>
+  <div class="cols">
+   <div class="gcard rv"><h3>Treino e jogo</h3><p>Tecidos dry fit, leves e com bom caimento para se mover sem limites.</p><ul><li>Conjuntos femininos e regatas</li><li>Camisetas e bermudas esportivas</li></ul><a data-wa="Olá! Quero ver roupas para treino e jogo de Beach Tennis." target="_blank" rel="noopener">Ver roupas de treino →</a></div>
+   <div class="gcard rv"><h3>Sol e vento</h3><p>Proteção para quem passa horas na areia.</p><ul><li>Jaquetas corta-vento e UV</li><li>Bonés e viseiras</li></ul><a data-wa="Olá! Quero ver jaquetas e bonés da Sport Time." target="_blank" rel="noopener">Ver jaquetas e bonés →</a></div>
+   <div class="gcard rv"><h3>Dia a dia</h3><p>Do beach para a rua com estilo esportivo.</p><ul><li>Moda beach feminina</li><li>Bolsas, mochilas e beach bags</li></ul><a data-wa="Olá! Quero ver moda beach e bolsas da Sport Time." target="_blank" rel="noopener">Ver moda e bolsas →</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="sobre">
+ <div class="wrap about">
+  <div class="rv">
+   <span class="eyebrow">Sobre nós</span>
+   <h2>Viva o beach tennis dentro e fora da quadra</h2>
+   <p>A Sport Time nasceu da paixão pelo esporte. Estamos anexos ao Tereré Beach, no coração da arena, para que você teste, experimente e leve para a quadra o equipamento certo na mesma hora.</p>
+   <p>Atendemos iniciantes, intermediários, avançados e profissionais com orientação personalizada. Quem está longe também joga com a gente: enviamos rápido para todo o Brasil.</p>
+   <div class="perks">
+    <div class="perk"><i>✓</i>Loja física ao lado das quadras</div>
+    <div class="perk"><i>✓</i>Atendimento personalizado para todos os níveis</div>
+    <div class="perk"><i>✓</i>Envio rápido para todo o Brasil</div>
+   </div>
+  </div>
+  <div class="loc rv">
+   <div class="map"><div class="pin"></div></div>
+   <div class="locb">
+    <h3>Sport Time Campo Grande</h3>
+    <p>Av. Nelly Martins, 1045 – Vila Giocondo Orsi<br>Campo Grande/MS<br>Anexo ao Tereré Beach (Via Park)</p>
+    <p>Instagram: <a href="https://instagram.com/sporttime.cg" target="_blank" rel="noopener" style="color:var(--y)">@sporttime.cg</a> · WhatsApp (67) 98199-2296</p>
+    <div class="row">
+     <a class="btn btn-y" href="https://www.google.com/maps/search/?api=1&query=Av.+Nelly+Martins%2C+1045+Vila+Giocondo+Orsi+Campo+Grande+MS" target="_blank" rel="noopener">Abrir no Google Maps</a>
+     <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Sport Time e gostaria de atendimento." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Sport Time Campo Grande · Be your best</span><a href="https://instagram.com/sporttime.cg" target="_blank" rel="noopener">@sporttime.cg</a></div></footer>
+
+<a class="fab" href="https://wa.me/5567981992296" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 0 1-1.500-5.300C5.600 9.900 10.300 5.300 16 5.300s10.400 4.600 10.400 10.200S21.700 25.800 16 25.800zm5.700-7.500c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.400 8.400 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.800-.7 2-1.500.3-.7.300-1.300.2-1.500s-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+const WA='5567981992296';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const CATS=[['todos','Todos'],['fem','Feminino'],['masc','Masculino'],['raq','Raquetes'],['bolsa','Bolsas & Beach Bags']];
+const CN={fem:'Feminino',masc:'Masculino',raq:'Raquete',bolsa:'Bolsas & Beach Bags'};
+const GR={fem:['#4a3a00','#14110a'],masc:['#26303a','#101216'],raq:['#5c4a00','#15120a'],bolsa:['#3b2a14','#12100c']};
+const RQ=(f,p,b,s,n)=>({f,p,b,s,n});
+const P=[
+['raq','Raquete Zand Carbon Pro','Zand','Carbono de alto módulo para quem busca potência e giro.','raq',RQ('Diamante','340 g','Alto','Rugosa 3K','Avançado')],
+['raq','Raquete Ama Sport Control','Ama Sport','Ponto doce amplo e muito controle para evoluir com segurança.','raq',RQ('Redonda','320 g','Baixo','Lisa','Iniciante')],
+['raq','Raquete Mormaii Power','Mormaii','Equilíbrio entre força e precisão para o jogo do dia a dia.','raq',RQ('Gota','350 g','Médio','Rugosa','Intermediário')],
+['raq','Raquete Vision Pro Elite','Vision Pro','Resposta rápida e leveza na rede, ideal para competir.','raq',RQ('Gota','345 g','Médio-alto','Rugosa 12K','Avançado')],
+['raq','Raquete Shark Attack','Shark','Estrutura firme e ótimo custo-benefício para a fase de evolução.','raq',RQ('Gota','355 g','Médio','Rugosa','Intermediário')],
+['raq','Raquete Kona Flex','Kona','Leve e confortável, perfeita para começar com o pé direito.','raq',RQ('Redonda','325 g','Baixo','Lisa','Iniciante')],
+['fem','Conjunto Feminino Pink Cheeks','Pink Cheeks','Top e saia-short com caimento perfeito e tecido de secagem rápida.','conj'],
+['fem','Conjunto Feminino Nike Dri-FIT','Nike','Regata e short leves para treinos e jogos intensos.','conj'],
+['fem','Regata Feminina Mormaii Dry','Mormaii','Costas nadador, proteção UV e conforto na areia.','top'],
+['fem','Top Fitness Zeiq','Zeiq','Sustentação média, ótimo para treino e para o dia a dia.','top'],
+['fem','Vestido Beach Spider','Spider','Moda beach para ir da quadra ao happy hour com estilo.','top'],
+['masc','Jaqueta Corta-Vento Nike','Nike','Leve e dobrável, protege do vento nas partidas ao ar livre.','jaq'],
+['masc','Jaqueta UV Mormaii','Mormaii','Proteção solar UV50+ para treinar sem preocupação.','jaq'],
+['masc','Camiseta UV Fobel','Fobel','Tecido respirável de secagem rápida e proteção solar.','cam'],
+['masc','Bermuda Esportiva Shark','Shark','Cintura elástica, bolsos práticos e total liberdade de movimento.','cam'],
+['masc','Boné Kona Performance','Kona','Aba curva, tecido leve e ajuste confortável para o sol.','bone'],
+['masc','Boné Zeiq Beach','Zeiq','Visual esportivo com proteção para a quadra de areia.','bone'],
+['bolsa','Raqueteira Zand Tour','Zand','Compartimento térmico e espaço para até 2 raquetes.','bolsa'],
+['bolsa','Bolsa Térmica Ama Sport','Ama Sport','Mantém bebidas geladas e leva tudo do jogo em um só lugar.','bolsa'],
+['bolsa','Mochila Fobel Court','Fobel','Compartimentos organizados e alças acolchoadas.','bolsa'],
+['bolsa','Beach Bag Spider','Spider','Espaçosa e resistente à areia, para a rotina na arena.','bolsa']
+].map(a=>({cat:a[0],name:a[1],brand:a[2],desc:a[3],icon:a[4],spec:a[5]}));
+const BR=['Zand','Ama Sport','Mormaii','Zeiq','Fobel','Shark','Spider','Kona','Vision Pro','Nike','Pink Cheeks'];
+const IC={
+raq:'<g transform="rotate(30 50 60)"><rect x="44" y="70" width="12" height="40" rx="5" fill="#2b2b30"/><ellipse cx="50" cy="42" rx="30" ry="38" fill="#ffd400"/><ellipse cx="50" cy="42" rx="23" ry="31" fill="#0f0f11"/></g>',
+conj:'<path d="M30 20l10-8h20l10 8-6 22H36z" fill="#ffd400"/><path d="M34 64h32l8 36H26z" fill="#ff9f0a"/>',
+top:'<path d="M28 18l12-8c3 8 17 8 20 0l12 8-6 26-8 4v50H42V48l-8-4z" fill="#ffd400"/>',
+jaq:'<path d="M32 16l18-6 18 6 18 20-10 8-6-8v62H32V36l-6 8-10-8z" fill="#ffd400"/><path d="M50 10v92" stroke="#111" stroke-width="3"/>',
+cam:'<path d="M30 16l20-8 20 8 16 20-12 10-6-8v56H32V38l-6 8-12-10z" fill="#ffd400"/>',
+bone:'<path d="M18 70c0-30 20-48 46-46 22 2 34 20 34 46z" fill="#ffd400"/><path d="M14 72h86c0 10-18 14-46 12-24-2-40-4-40-12z" fill="#ff9f0a"/>',
+bolsa:'<rect x="18" y="38" width="64" height="58" rx="12" fill="#ffd400"/><path d="M34 38c0-18 32-18 32 0" stroke="#ff9f0a" stroke-width="7" fill="none"/><rect x="30" y="58" width="40" height="22" rx="6" fill="#111" opacity=".55"/>'};
+const $=s=>document.querySelector(s);
+let cat='todos',brand=null;
+function waLink(p){return wa('Olá! Vim pelo site da Sport Time e quero consultar: '+p.name+' ('+p.brand+')')}
+function render(){
+ const list=P.filter(p=>(cat==='todos'||p.cat===cat)&&(!brand||p.brand===brand));
+ $('#grid').innerHTML=list.length?list.map((p,i)=>{
+  const g=GR[p.cat];
+  const sp=p.spec?`<div class="spec"><span>Formato<b>${p.spec.f}</b></span><span>Peso<b>${p.spec.p}</b></span><span>Balanço<b>${p.spec.b}</b></span><span>Superfície<b>${p.spec.s}</b></span></div>`:'';
+  const tag=p.spec?p.spec.n:p.brand;
+  return `<article class="card" style="animation-delay:${i*40}ms"><div class="thumb" style="--g1:${g[0]};--g2:${g[1]}"><span class="tag">${tag}</span><svg viewBox="0 0 100 115" aria-hidden="true">${IC[p.icon]}</svg></div><div class="info"><span class="cat">${CN[p.cat]} · ${p.brand}</span><h3>${p.name}</h3><p class="grow">${p.desc}</p>${sp}<a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">Consultar no WhatsApp</a></div></article>`}).join(''):'<div class="empty">Nenhum item nesta combinação. Fale com a gente, podemos ter o que você procura!</div>';
+ document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.c===cat;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+ document.querySelectorAll('.brand').forEach(b=>b.classList.toggle('on',b.dataset.b===brand));
+ $('#ab').classList.toggle('show',!!brand);if(brand)$('#abBtn').textContent=brand+' ✕';
+}
+function go(c,b,scroll){cat=c||'todos';brand=b||null;render();if(scroll)$('#catalogo').scrollIntoView({behavior:'smooth'})}
+$('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" data-c="${c[0]}">${c[1]}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)go(t.dataset.c,brand)});
+$('#brands').innerHTML=BR.map(b=>`<button class="brand" data-b="${b}">${b}</button>`).join('');
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('.brand');if(!b)return;go('todos',brand===b.dataset.b?null:b.dataset.b,true)});
+$('#abBtn').onclick=()=>go(cat,null);
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.cat,null,true);$('#links').classList.remove('open')}));
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$('#yr').textContent=new Date().getFullYear();
+render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
