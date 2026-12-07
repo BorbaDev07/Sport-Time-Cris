@@ -134,6 +134,11 @@ footer a{color:var(--y)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.tag{z-index:2}
+.tech{list-style:none;padding:0;display:grid;gap:6px;font-size:.78rem;color:var(--mut)}
+.tech li{border-left:2px solid var(--y);padding-left:10px}
+.spec{grid-template-columns:1fr 1fr}
 </style>
 </head>
 <body>
@@ -180,7 +185,7 @@ footer a{color:var(--y)}
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="active-brand" id="ab">Marca: <button id="abBtn"></button><span>toque para remover o filtro</span></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Imagens e especificações ilustrativas. Modelos, cores, tamanhos e valores sujeitos à disponibilidade em estoque.</p>
+  <p class="note">Fotos meramente ilustrativas. Modelos, cores, tamanhos e valores sujeitos à disponibilidade em estoque.</p>
  </div>
 </section>
 
@@ -252,30 +257,33 @@ const CATS=[['todos','Todos'],['fem','Feminino'],['masc','Masculino'],['raq','Ra
 const CN={fem:'Feminino',masc:'Masculino',raq:'Raquete',bolsa:'Bolsas & Beach Bags'};
 const GR={fem:['#4a3a00','#14110a'],masc:['#26303a','#101216'],raq:['#5c4a00','#15120a'],bolsa:['#3b2a14','#12100c']};
 const RQ=(f,p,b,s,n)=>({f,p,b,s,n});
+/* FOTOS: salve cada foto em img/ com o nome do produto em minúsculas, sem acentos, com hífens. Ex.: "Raquete Athena Ivory" -> img/raquete-athena-ivory.jpg. Sem a foto, aparece o ícone. */
+const slug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const P=[
-['raq','Raquete Zand Carbon Pro','Zand','Carbono de alto módulo para quem busca potência e giro.','raq',RQ('Diamante','340 g','Alto','Rugosa 3K','Avançado')],
-['raq','Raquete Ama Sport Control','Ama Sport','Ponto doce amplo e muito controle para evoluir com segurança.','raq',RQ('Redonda','320 g','Baixo','Lisa','Iniciante')],
-['raq','Raquete Mormaii Power','Mormaii','Equilíbrio entre força e precisão para o jogo do dia a dia.','raq',RQ('Gota','350 g','Médio','Rugosa','Intermediário')],
-['raq','Raquete Vision Pro Elite','Vision Pro','Resposta rápida e leveza na rede, ideal para competir.','raq',RQ('Gota','345 g','Médio-alto','Rugosa 12K','Avançado')],
-['raq','Raquete Shark Attack','Shark','Estrutura firme e ótimo custo-benefício para a fase de evolução.','raq',RQ('Gota','355 g','Médio','Rugosa','Intermediário')],
-['raq','Raquete Kona Flex','Kona','Leve e confortável, perfeita para começar com o pé direito.','raq',RQ('Redonda','325 g','Baixo','Lisa','Iniciante')],
-['fem','Conjunto Feminino Pink Cheeks','Pink Cheeks','Top e saia-short com caimento perfeito e tecido de secagem rápida.','conj'],
-['fem','Conjunto Feminino Nike Dri-FIT','Nike','Regata e short leves para treinos e jogos intensos.','conj'],
-['fem','Regata Feminina Mormaii Dry','Mormaii','Costas nadador, proteção UV e conforto na areia.','top'],
-['fem','Top Fitness Zeiq','Zeiq','Sustentação média, ótimo para treino e para o dia a dia.','top'],
-['fem','Vestido Beach Spider','Spider','Moda beach para ir da quadra ao happy hour com estilo.','top'],
-['masc','Jaqueta Corta-Vento Nike','Nike','Leve e dobrável, protege do vento nas partidas ao ar livre.','jaq'],
-['masc','Jaqueta UV Mormaii','Mormaii','Proteção solar UV50+ para treinar sem preocupação.','jaq'],
-['masc','Camiseta UV Fobel','Fobel','Tecido respirável de secagem rápida e proteção solar.','cam'],
-['masc','Bermuda Esportiva Shark','Shark','Cintura elástica, bolsos práticos e total liberdade de movimento.','cam'],
-['masc','Boné Kona Performance','Kona','Aba curva, tecido leve e ajuste confortável para o sol.','bone'],
-['masc','Boné Zeiq Beach','Zeiq','Visual esportivo com proteção para a quadra de areia.','bone'],
-['bolsa','Raqueteira Zand Tour','Zand','Compartimento térmico e espaço para até 2 raquetes.','bolsa'],
-['bolsa','Bolsa Térmica Ama Sport','Ama Sport','Mantém bebidas geladas e leva tudo do jogo em um só lugar.','bolsa'],
-['bolsa','Mochila Fobel Court','Fobel','Compartimentos organizados e alças acolchoadas.','bolsa'],
-['bolsa','Beach Bag Spider','Spider','Espaçosa e resistente à areia, para a rotina na arena.','bolsa']
-].map(a=>({cat:a[0],name:a[1],brand:a[2],desc:a[3],icon:a[4],spec:a[5]}));
-const BR=['Zand','Ama Sport','Mormaii','Zeiq','Fobel','Shark','Spider','Kona','Vision Pro','Nike','Pink Cheeks'];
+['raq','Raquete Athena Ivory','Ama Sport','Carbono 3K Titanium com EVA Soft: leveza, rigidez, conforto e maior saída de bola.','raq',[['Material','Carbono 3K Titanium'],['Núcleo','EVA Soft'],['Peso','320 g (médio)'],['Espessura','22 mm']],['ABS GEL: cápsula de gel que absorve microvibrações e alivia o braço','Delta Rubber AMA Impact: amplia o sweet spot e melhora o controle direcional','Dampershield System: reforço no frame contra torções e mais durabilidade'],'Premium'],
+['raq','Raquete Z Bruxo Special Edition 2026','Zand','Edição limitada assinada pelo atleta Antomi Ramos. Potência, controle e exclusividade nas quadras.','raq',[['Edição','Limitada 2026'],['Assinatura','Antomi Ramos'],['Nível','Intermediário e avançado']],null,'Edição limitada'],
+['raq','Raquete The Bull Panthom','The Bull','Raquete de beach tennis para quem quer evoluir o jogo com performance.','raq',null,null,'Beach Tennis'],
+['raq','Raquete ZXtreme Zand','Zand','Linha ZXtreme da Zand para jogo de alta intensidade.','raq',null,null,'Zand'],
+['raq','Raquete Raptor Bee 6K 20mm','Raptor Bee','Carbono 6K com 20 mm de espessura, resposta rápida e muito controle.','raq',[['Material','Carbono 6K'],['Espessura','20 mm']],null,'Carbono 6K'],
+['raq','Raquete Fobel Macaw 4.0','Fobel','Coleção de raquetes Fobel 2026.','raq',null,null,'Coleção 2026'],
+['raq','Raquete Fobel Husky','Fobel','Coleção de raquetes Fobel 2026.','raq',null,null,'Coleção 2026'],
+['raq','Raquete Fobel Panther','Fobel','Coleção de raquetes Fobel 2026.','raq',null,null,'Coleção 2026'],
+['fem','Kit Conjunto Zand Xtreme','Zand','Kit conjunto Zand Xtreme para treinar e jogar com conforto e estilo.','conj',null,null,'Kit'],
+['fem','Kit Conjunto Feminino Zand','Zand','Kit conjunto feminino Zand, tecido leve e caimento esportivo.','conj',null,null,'Kit'],
+['fem','Kit Conjunto Feminino Heroes','Heroes','Kit conjunto feminino Heroes para quadra e dia a dia.','conj',null,null,'Kit'],
+['fem','Kit Conjunto Feminino Fobel','Fobel','Kit conjunto feminino Fobel, conforto e mobilidade no jogo.','conj',null,null,'Kit'],
+['fem','Kit Conjunto Feminino AMA','Ama Sport','Kit conjunto feminino AMA com visual esportivo e conforto.','conj',null,null,'Kit'],
+['fem','Kit Conjunto Feminino Kona','Kona','Kit conjunto feminino Kona para treino e moda beach.','conj',null,null,'Kit'],
+['masc','Camisa AMA','Ama Sport','Camisa esportiva AMA para treinar e jogar.','cam',null,null,'Camisa'],
+['masc','Camisa Kona','Kona','Camisa esportiva Kona para treinar e jogar.','cam',null,null,'Camisa'],
+['masc','Camisa Zand','Zand','Camisa esportiva Zand para treinar e jogar.','cam',null,null,'Camisa'],
+['masc','Camisa Heroes','Heroes','Camisa esportiva Heroes para treinar e jogar.','cam',null,null,'Camisa'],
+['masc','Jaqueta Corta-Vento Nike','Nike','Leve e dobrável, protege do vento nas partidas ao ar livre.','jaq',null,null,'Nike'],
+['masc','Boné Kona Performance','Kona','Aba curva, tecido leve e ajuste confortável para o sol.','bone',null,null,'Kona'],
+['bolsa','Raqueteira Zand Tour','Zand','Compartimento térmico e espaço para até 2 raquetes.','bolsa',null,null,'Zand'],
+['bolsa','Beach Bag Spider','Spider','Espaçosa e resistente à areia, para a rotina na arena.','bolsa',null,null,'Spider']
+].map(a=>({cat:a[0],name:a[1],brand:a[2],desc:a[3],icon:a[4],spec:a[5],tech:a[6],tag:a[7],img:'img/'+slug(a[1])+'.jpg'}));
+const BR=['Zand','Ama Sport','Heroes','Fobel','Kona','Raptor Bee','The Bull','Mormaii','Zeiq','Shark','Spider','Vision Pro','Nike','Pink Cheeks'];
 const IC={
 raq:'<g transform="rotate(30 50 60)"><rect x="44" y="70" width="12" height="40" rx="5" fill="#2b2b30"/><ellipse cx="50" cy="42" rx="30" ry="38" fill="#ffd400"/><ellipse cx="50" cy="42" rx="23" ry="31" fill="#0f0f11"/></g>',
 conj:'<path d="M30 20l10-8h20l10 8-6 22H36z" fill="#ffd400"/><path d="M34 64h32l8 36H26z" fill="#ff9f0a"/>',
@@ -291,9 +299,9 @@ function render(){
  const list=P.filter(p=>(cat==='todos'||p.cat===cat)&&(!brand||p.brand===brand));
  $('#grid').innerHTML=list.length?list.map((p,i)=>{
   const g=GR[p.cat];
-  const sp=p.spec?`<div class="spec"><span>Formato<b>${p.spec.f}</b></span><span>Peso<b>${p.spec.p}</b></span><span>Balanço<b>${p.spec.b}</b></span><span>Superfície<b>${p.spec.s}</b></span></div>`:'';
-  const tag=p.spec?p.spec.n:p.brand;
-  return `<article class="card" style="animation-delay:${i*40}ms"><div class="thumb" style="--g1:${g[0]};--g2:${g[1]}"><span class="tag">${tag}</span><svg viewBox="0 0 100 115" aria-hidden="true">${IC[p.icon]}</svg></div><div class="info"><span class="cat">${CN[p.cat]} · ${p.brand}</span><h3>${p.name}</h3><p class="grow">${p.desc}</p>${sp}<a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">Consultar no WhatsApp</a></div></article>`}).join(''):'<div class="empty">Nenhum item nesta combinação. Fale com a gente, podemos ter o que você procura!</div>';
+  const sp=(p.spec?'<div class="spec">'+p.spec.map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')+'</div>':'')+(p.tech?'<ul class="tech">'+p.tech.map(t=>`<li>${t}</li>`).join('')+'</ul>':'');
+  const tag=p.tag;
+  return `<article class="card" style="animation-delay:${i*40}ms"><div class="thumb" style="--g1:${g[0]};--g2:${g[1]}"><span class="tag">${tag}</span><svg viewBox="0 0 100 115" aria-hidden="true">${IC[p.icon]}</svg><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()"></div><div class="info"><span class="cat">${CN[p.cat]} · ${p.brand}</span><h3>${p.name}</h3><p class="grow">${p.desc}</p>${sp}<a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">Consultar no WhatsApp</a></div></article>`}).join(''):'<div class="empty">Nenhum item nesta combinação. Fale com a gente, podemos ter o que você procura!</div>';
  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.c===cat;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
  document.querySelectorAll('.brand').forEach(b=>b.classList.toggle('on',b.dataset.b===brand));
  $('#ab').classList.toggle('show',!!brand);if(brand)$('#abBtn').textContent=brand+' ✕';
