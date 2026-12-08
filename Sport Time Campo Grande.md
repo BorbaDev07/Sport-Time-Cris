@@ -1,3 +1,5 @@
+Be your best
+
 [Sport **Time**](#topo)
 
 [Categorias](#catalogo) [Raquetes](#catalogo) [Marcas](#marcas) [Sobre & Localização](#sobre) Chamar no WhatsApp
@@ -18,6 +20,8 @@ Iniciante ao profissionalAtendimento personalizadoEnvio para todo o Brasil
 
 **Brasil todo**Envio rápido
 
+Beach TennisRaquetesRoupas esportivasBolsasEnvio para todo o BrasilBe your best
+
 Catálogo
 
 ## Tudo para jogar bem
@@ -26,7 +30,7 @@ Escolha uma categoria e consulte disponibilidade, tamanhos e valores direto no W
 
 Marca: toque para remover o filtro
 
-Imagens e especificações ilustrativas. Modelos, cores, tamanhos e valores sujeitos à disponibilidade em estoque.
+Fotos meramente ilustrativas. Modelos, cores, tamanhos e valores sujeitos à disponibilidade em estoque.
 
 Marcas em destaque
 
